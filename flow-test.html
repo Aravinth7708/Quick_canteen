@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart to Order Test - Quick Canteen</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      min-height: 100vh;
+      color: white;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 { 
+      margin-bottom: 1rem; 
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #10b981, #059669);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .step {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      padding: 2rem;
+      border-radius: 15px;
+      margin: 1.5rem 0;
+      border-left: 5px solid #10b981;
+    }
+    .step-number {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      font-weight: bold;
+      margin-right: 1rem;
+      font-size: 1.2rem;
+    }
+    .step h2 {
+      display: inline;
+      font-size: 1.5rem;
+      color: #065f46;
+    }
+    .step-content {
+      margin-top: 1rem;
+      margin-left: 3.5rem;
+    }
+    .action-btn {
+      background: #10b981;
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .action-btn:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+    }
+    .action-btn i {
+      font-size: 1.3rem;
+    }
+    .expected {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+    }
+    .expected strong {
+      color: #92400e;
+    }
+    .warning {
+      background: #fee2e2;
+      border-left: 4px solid #ef4444;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+    }
+    .success {
+      background: #d1fae5;
+      border-left: 4px solid #10b981;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+    }
+    ul, ol {
+      margin-left: 2rem;
+      margin-top: 0.5rem;
+    }
+    li {
+      margin: 0.5rem 0;
+      line-height: 1.6;
+    }
+    code {
+      background: #1f2937;
+      color: #10b981;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+    .highlight {
+      background: #fef3c7;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-weight: bold;
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛒➡️📦 Cart to Order Flow - Complete Test Guide</h1>
+    <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #666;">
+      Follow these steps to test that items added to cart appear correctly in the order pickup slots.
+    </p>
+
+    <div class="step">
+      <span class="step-number">1</span>
+      <h2>Start Fresh</h2>
+      <div class="step-content">
+        <p>Clear all previous cart data to start clean:</p>
+        <button class="action-btn" onclick="localStorage.clear(); alert('✅ Storage cleared! Now go to Menu page.'); window.location.href='menu.html';">
+          <i class="ri-delete-bin-line"></i>
+          Clear Storage & Go to Menu
+        </button>
+        <div class="expected">
+          <strong>Expected:</strong> Browser storage cleared, redirected to menu page
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">2</span>
+      <h2>Add Items to Cart</h2>
+      <div class="step-content">
+        <p>On the menu page, add at least 2-3 items:</p>
+        <ol>
+          <li>Click "Add to Cart" on any items (e.g., Chicken Biryani, Butter Chicken, Mango Lassi)</li>
+          <li>Watch the <span class="highlight">cart badge</span> in the navigation update</li>
+          <li>You should see a green checkmark "✓ Added" briefly on each button</li>
+        </ol>
+        <a href="menu.html" class="action-btn" target="_blank">
+          <i class="ri-restaurant-line"></i>
+          Open Menu Page
+        </a>
+        <div class="expected">
+          <strong>Expected:</strong> Cart badge shows number of items (e.g., "3")
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">3</span>
+      <h2>Verify in Cart Modal</h2>
+      <div class="step-content">
+        <p>Click the cart icon in the navigation:</p>
+        <ol>
+          <li>Cart modal should slide in from the right</li>
+          <li>All your items should be listed with quantities</li>
+          <li>Total price should be shown at the bottom</li>
+        </ol>
+        <div class="expected">
+          <strong>Expected:</strong> Modal shows all items you added with correct quantities and prices
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">4</span>
+      <h2>Navigate to Order Page</h2>
+      <div class="step-content">
+        <p>Click "Proceed to Order" button in the cart modal OR click "Order" in navigation:</p>
+        <a href="order.html" class="action-btn">
+          <i class="ri-shopping-cart-line"></i>
+          Go to Order Page Now
+        </a>
+        <div class="expected">
+          <strong>Expected:</strong> Redirected to order.html page
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">5</span>
+      <h2>Check Debug Info Panel</h2>
+      <div class="step-content">
+        <p>At the top of the order page, you'll see a <span class="highlight">blue debug box</span>:</p>
+        <div class="success">
+          <strong>✅ What you SHOULD see:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li><strong>Cart Items:</strong> 3 (Chicken Biryani x1, Butter Chicken x2, ...)</li>
+            <li><strong>GlobalCart exists:</strong> ✅ Yes</li>
+            <li><strong>GlobalCart items:</strong> 3</li>
+            <li><strong>Selected Slot:</strong> None</li>
+            <li><strong>Backend Available:</strong> ✅ Yes</li>
+          </ul>
+        </div>
+        <div class="warning">
+          <strong>❌ If Cart Items shows 0:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>Click the blue <code>🔄 Refresh Cart from GlobalCart</code> button</li>
+            <li>Open browser console (F12) and check for errors</li>
+            <li>Make sure you added items before navigating to order page</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">6</span>
+      <h2>Verify Cart in Order Panel</h2>
+      <div class="step-content">
+        <p>Scroll down to the "Your Cart" section:</p>
+        <div class="success">
+          <strong>✅ Should show:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>Each item with name and price</li>
+            <li>Quantity controls (-, number, +) for each item</li>
+            <li>Items should match what you added on menu page</li>
+          </ul>
+        </div>
+        <div class="warning">
+          <strong>❌ If it says "Cart is empty":</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>The cart didn't sync properly</li>
+            <li>Click the <code>🔄 Refresh Cart from GlobalCart</code> button in debug panel</li>
+            <li>If still empty, press <code>Ctrl + Shift + R</code> to hard refresh</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">7</span>
+      <h2>Select Pickup Slot</h2>
+      <div class="step-content">
+        <p>In the "Pickup Slots" section:</p>
+        <ol>
+          <li>You'll see a recommended slot: <span class="highlight">⚡ Best Time: ...</span></li>
+          <li>Click on any time slot button</li>
+          <li>Selected slot should turn green/highlighted</li>
+          <li>Each slot shows queue count and wait time</li>
+        </ol>
+        <div class="expected">
+          <strong>Expected:</strong> Selected slot is highlighted, debug panel shows "Selected Slot: 2:30 PM"
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">8</span>
+      <h2>Place Order</h2>
+      <div class="step-content">
+        <p>Click the green <span class="highlight">"Place Order"</span> button:</p>
+        <div class="success">
+          <strong>✅ Success scenario:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li>Button shows: "Place Order (3 items)" with your item count</li>
+            <li>After clicking, you see green message: <code>✅ Order placed successfully!</code></li>
+            <li>Message shows: Order ID, ready time, and pickup location</li>
+            <li>Cart automatically clears (becomes empty)</li>
+            <li>Cart badge in nav goes to 0</li>
+          </ul>
+        </div>
+        <div class="warning">
+          <strong>❌ Common errors:</strong>
+          <ul style="margin-top: 0.5rem;">
+            <li><code>❌ Your cart is empty!</code> - Cart didn't sync, click refresh button</li>
+            <li><code>❌ Please select a pickup time slot</code> - You forgot to click a slot</li>
+            <li>Button is grayed out - Cart is actually empty, go back and add items</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-number">9</span>
+      <h2>Verify Order in Admin</h2>
+      <div class="step-content">
+        <p>Check that your order was saved:</p>
+        <a href="admin.html" class="action-btn" target="_blank">
+          <i class="ri-admin-line"></i>
+          Open Admin Dashboard
+        </a>
+        <div class="expected">
+          <strong>Expected:</strong> Your order appears in the orders list with all items, pickup time, and ready time
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #f3f4f6; padding: 2rem; border-radius: 15px; margin-top: 2rem;">
+      <h2 style="color: #1f2937; margin-bottom: 1rem;">🔧 Troubleshooting Checklist</h2>
+      <ol style="color: #4b5563;">
+        <li><strong>Cart shows 0 items on order page?</strong>
+          <ul>
+            <li>Click the blue <code>🔄 Refresh Cart</code> button</li>
+            <li>Check browser console (F12) for "GlobalCart" errors</li>
+            <li>Verify cart.js loaded before app.jsx in page source</li>
+          </ul>
+        </li>
+        <li><strong>Items disappear after navigating?</strong>
+          <ul>
+            <li>Cart uses localStorage - check if it's enabled</li>
+            <li>Try incognito mode to rule out extension conflicts</li>
+          </ul>
+        </li>
+        <li><strong>Place Order button does nothing?</strong>
+          <ul>
+            <li>Check if slot is selected (debug panel shows it)</li>
+            <li>Look for red error messages</li>
+            <li>Check browser console for JavaScript errors</li>
+          </ul>
+        </li>
+        <li><strong>Still stuck?</strong>
+          <ul>
+            <li>Hard refresh: <code>Ctrl + Shift + R</code></li>
+            <li>Clear all storage and try again</li>
+            <li>Check if server is running: <code>http://localhost:3000</code></li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); padding: 2rem; border-radius: 15px; margin-top: 2rem; border: 2px solid #3b82f6;">
+      <h2 style="color: #1e40af; margin-bottom: 1rem;">📊 What the Debug Panel Shows</h2>
+      <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
+        <thead>
+          <tr style="background: #3b82f6; color: white;">
+            <th style="padding: 1rem; text-align: left;">Debug Field</th>
+            <th style="padding: 1rem; text-align: left;">What It Means</th>
+            <th style="padding: 1rem; text-align: left;">Expected Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #e5e7eb;">
+            <td style="padding: 1rem;"><code>Cart Items</code></td>
+            <td style="padding: 1rem;">Items detected by React app</td>
+            <td style="padding: 1rem; color: #10b981; font-weight: bold;">3 (Biryani x1, ...)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e5e7eb;">
+            <td style="padding: 1rem;"><code>GlobalCart exists</code></td>
+            <td style="padding: 1rem;">Is cart system loaded?</td>
+            <td style="padding: 1rem; color: #10b981; font-weight: bold;">✅ Yes</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e5e7eb;">
+            <td style="padding: 1rem;"><code>GlobalCart items</code></td>
+            <td style="padding: 1rem;">Items in global cart storage</td>
+            <td style="padding: 1rem; color: #10b981; font-weight: bold;">3</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #e5e7eb;">
+            <td style="padding: 1rem;"><code>Selected Slot</code></td>
+            <td style="padding: 1rem;">Which pickup time you clicked</td>
+            <td style="padding: 1rem; color: #10b981; font-weight: bold;">2:30 PM</td>
+          </tr>
+          <tr>
+            <td style="padding: 1rem;"><code>Backend Available</code></td>
+            <td style="padding: 1rem;">Server connection status</td>
+            <td style="padding: 1rem; color: #10b981; font-weight: bold;">✅ Yes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

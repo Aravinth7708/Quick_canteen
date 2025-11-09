@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Test - Quick Canteen</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: white;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+    }
+    h1 { margin-bottom: 1.5rem; font-size: 2.5rem; }
+    .section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+    }
+    .test-item {
+      background: white;
+      color: #333;
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      background: #667eea;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn:hover { transform: scale(1.05); background: #5568d3; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { 
+      display: inline-block; 
+      padding: 0.5rem 1rem; 
+      border-radius: 5px; 
+      margin: 0.5rem 0; 
+      font-weight: bold;
+    }
+    .status.success { background: #10b981; }
+    .status.error { background: #ef4444; }
+    .status.info { background: #3b82f6; }
+    .cart-display {
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      min-height: 100px;
+    }
+    ol, ul { margin-left: 2rem; margin-top: 1rem; }
+    li { margin: 0.5rem 0; line-height: 1.6; }
+    code {
+      background: rgba(0,0,0,0.3);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .console-box {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .console-log { color: #4fc3f7; }
+    .console-success { color: #66bb6a; }
+    .console-error { color: #ef5350; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛒 Cart Functionality Test</h1>
+    
+    <div class="section">
+      <h2>Current Cart Status</h2>
+      <div id="cart-status" class="cart-display">
+        <p>Loading cart...</p>
+      </div>
+      <button class="btn" onclick="refreshCartDisplay()" style="margin-top: 1rem;">
+        <i class="ri-refresh-line"></i> Refresh Cart Display
+      </button>
+    </div>
+
+    <div class="section">
+      <h2>Test Add to Cart</h2>
+      <p style="margin-bottom: 1rem;">Click these buttons to test adding items:</p>
+      
+      <div class="test-item">
+        <div>
+          <strong>Chicken Biryani</strong>
+          <div style="color: #666;">$45.99</div>
+        </div>
+        <button class="btn" data-add-to-cart='{"id":4,"name":"Chicken Biryani","price":45.99}'>
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="test-item">
+        <div>
+          <strong>Butter Chicken</strong>
+          <div style="color: #666;">$52.99</div>
+        </div>
+        <button class="btn" data-add-to-cart='{"id":5,"name":"Butter Chicken","price":52.99}'>
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="test-item">
+        <div>
+          <strong>Mango Lassi</strong>
+          <div style="color: #666;">$12.99</div>
+        </div>
+        <button class="btn" data-add-to-cart='{"id":10,"name":"Mango Lassi","price":12.99}'>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Quick Actions</h2>
+      <button class="btn" onclick="GlobalCart.clearCart(); refreshCartDisplay();" style="margin: 0.5rem;">
+        <i class="ri-delete-bin-line"></i> Clear Cart
+      </button>
+      <button class="btn" onclick="window.location.href='menu.html'" style="margin: 0.5rem;">
+        <i class="ri-restaurant-line"></i> Go to Menu
+      </button>
+      <button class="btn" onclick="window.location.href='order.html'" style="margin: 0.5rem;">
+        <i class="ri-shopping-cart-line"></i> Go to Order Page
+      </button>
+      <button class="btn" onclick="window.location.href='index.html'" style="margin: 0.5rem;">
+        <i class="ri-home-line"></i> Go to Home
+      </button>
+    </div>
+
+    <div class="section">
+      <h2>Console Output</h2>
+      <p style="margin-bottom: 1rem;">Watch for messages when you add items:</p>
+      <div class="console-box" id="console-output">
+        <div class="console-log">Console logs will appear here...</div>
+        <div class="console-log">Press F12 to see real browser console</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>✅ What Should Happen</h2>
+      <ol>
+        <li><strong>Click "Add to Cart"</strong> button</li>
+        <li>Button text changes to "✓ Added" for 1 second</li>
+        <li>Cart badge in navigation updates with item count</li>
+        <li>Console shows: "Adding item to cart: ..."</li>
+        <li>Cart status section updates automatically</li>
+        <li>Click cart icon to see items in modal</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>🐛 Troubleshooting</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="margin: 1rem 0;">
+          <strong>❌ No console logs?</strong><br>
+          Press F12 and check real browser console
+        </li>
+        <li style="margin: 1rem 0;">
+          <strong>❌ Button doesn't respond?</strong><br>
+          Check if cart.js loaded: Type <code>GlobalCart</code> in console
+        </li>
+        <li style="margin: 1rem 0;">
+          <strong>❌ Cart badge not updating?</strong><br>
+          Refresh page with Ctrl + Shift + R
+        </li>
+        <li style="margin: 1rem 0;">
+          <strong>❌ Items not persisting?</strong><br>
+          Check localStorage: Type <code>localStorage.getItem('quick_canteen_cart')</code>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Load cart system -->
+  <script src="cart.js"></script>
+
+  <script>
+    // Intercept console.log to display on page
+    const consoleOutput = document.getElementById('console-output');
+    const originalLog = console.log;
+    
+    console.log = function(...args) {
+      originalLog.apply(console, args);
+      
+      const message = args.map(arg => {
+        if (typeof arg === 'object') {
+          return JSON.stringify(arg, null, 2);
+        }
+        return String(arg);
+      }).join(' ');
+      
+      const logElement = document.createElement('div');
+      
+      if (message.includes('✅') || message.includes('Added')) {
+        logElement.className = 'console-success';
+      } else if (message.includes('❌') || message.includes('error')) {
+        logElement.className = 'console-error';
+      } else {
+        logElement.className = 'console-log';
+      }
+      
+      logElement.textContent = `> ${message}`;
+      consoleOutput.appendChild(logElement);
+      consoleOutput.scrollTop = consoleOutput.scrollHeight;
+    };
+
+    // Function to display cart contents
+    function refreshCartDisplay() {
+      const cart = GlobalCart.getCart();
+      const cartStatus = document.getElementById('cart-status');
+      
+      if (cart.length === 0) {
+        cartStatus.innerHTML = `
+          <p style="color: #666; text-align: center; padding: 2rem;">
+            <i class="ri-shopping-cart-line" style="font-size: 3rem; display: block; margin-bottom: 1rem;"></i>
+            Cart is empty
+          </p>
+        `;
+      } else {
+        let html = '<h3 style="margin-bottom: 1rem; color: #333;">Items in Cart:</h3>';
+        html += '<ul style="list-style: none; padding: 0;">';
+        cart.forEach(item => {
+          html += `
+            <li style="background: #f5f5f5; padding: 1rem; margin: 0.5rem 0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="color: #333;">${item.name}</strong>
+                <div style="color: #666; font-size: 0.9rem;">$${item.price.toFixed(2)} × ${item.qty}</div>
+              </div>
+              <div style="font-weight: bold; color: #667eea; font-size: 1.2rem;">
+                $${(item.price * item.qty).toFixed(2)}
+              </div>
+            </li>
+          `;
+        });
+        html += '</ul>';
+        html += `
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #ddd; text-align: right;">
+            <strong style="font-size: 1.3rem; color: #333;">
+              Total: $${GlobalCart.getTotalPrice().toFixed(2)}
+            </strong>
+            <div style="color: #666; margin-top: 0.5rem;">
+              ${GlobalCart.getTotalItems()} ${GlobalCart.getTotalItems() === 1 ? 'item' : 'items'}
+            </div>
+          </div>
+        `;
+        cartStatus.innerHTML = html;
+      }
+    }
+
+    // Subscribe to cart updates
+    GlobalCart.subscribe(() => {
+      refreshCartDisplay();
+      console.log('🔔 Cart updated!');
+    });
+
+    // Initial display
+    refreshCartDisplay();
+    
+    console.log('🚀 Cart test page loaded');
+    console.log('GlobalCart available:', typeof GlobalCart !== 'undefined');
+  </script>
+</body>
+</html>

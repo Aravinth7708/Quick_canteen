@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Quick Canteen - Admin Dashboard</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html">
+            <img src="assets/logo-white.png" alt="logo" class="logo-white" />
+            <img src="assets/logo-dark.png" alt="logo" class="logo-dark" />
+          </a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-3-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#service">Service</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="admin.html" class="active">Admin</a></li>
+      </ul>
+      <div class="nav__btns">
+        <button class="btn" id="cart-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+      <div class="cart-modal-content">
+        <div class="cart-modal-header">
+          <h3>Your Cart</h3>
+          <button id="cart-modal-close" class="modal-close-btn">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div id="cart-modal-body" class="cart-modal-body">
+          <!-- Cart items will be rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile floating cart button -->
+    <button class="mobile-cart-btn" id="mobile-cart-btn" onclick="toggleCartModal()">
+      <i class="ri-shopping-bag-line"></i>
+      <span class="cart-badge" id="mobile-cart-badge">0</span>
+    </button>
+
+    <section class="section__container admin__container">
+      <h2 class="section__header">Admin <span>Dashboard</span></h2>
+      <div id="admin-app"></div>
+    </section>
+
+    <footer>
+      <div class="footer__bar">
+        Quick Canteen Admin © 2025
+      </div>
+    </footer>
+
+    <!-- React for admin -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="cart.js"></script>
+    <script type="text/babel" src="admin.jsx"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

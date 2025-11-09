@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Menu - Quick Canteen</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html">
+            <img src="assets/logo-white.png" alt="logo" class="logo-white" />
+            <img src="assets/logo-dark.png" alt="logo" class="logo-dark" />
+          </a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-3-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="index.html#service">Service</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav__btns">
+        <button class="btn"><i class="ri-search-line"></i></button>
+        <button class="btn" id="cart-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+      <div class="cart-modal-content">
+        <div class="cart-modal-header">
+          <h3>Your Cart</h3>
+          <button id="cart-modal-close" class="modal-close-btn">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div id="cart-modal-body" class="cart-modal-body">
+          <!-- Cart items will be rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile floating cart button -->
+    <button class="mobile-cart-btn" id="mobile-cart-btn" onclick="toggleCartModal()">
+      <i class="ri-shopping-bag-line"></i>
+      <span class="cart-badge" id="mobile-cart-badge">0</span>
+    </button>
+
+    <section class="section__container menu__page__container">
+      <h2 class="section__header">Our Complete <span>Menu</span></h2>
+      <p class="menu__page__description">
+        Explore our full range of delicious dishes prepared fresh daily. Click "Add to Cart" to start your order!
+      </p>
+
+      <!-- Category: Main Dishes -->
+      <div class="menu__category">
+        <h3 class="category__title">Main Dishes</h3>
+        <div class="menu__grid">
+          <div class="menu__card">
+            <img src="assets/menu-1.jpg" alt="menu" />
+            <h4>Kala Bhuna</h4>
+            <p>
+              A rich and flavorful slow-cooked beef dish, infused with aromatic
+              spices for a traditional taste.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹50.99</h3>
+              <button class="btn" data-add-to-cart='{"id":1,"name":"Kala Bhuna","price":50.99,"desc":"Slow-cooked beef with aromatic spices."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-2.jpg" alt="menu" />
+            <h4>Handi Mutton</h4>
+            <p>
+              Tender mutton simmered to perfection in pot with blend of spices for
+              an authentic and hearty meal.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹75.49</h3>
+              <button class="btn" data-add-to-cart='{"id":2,"name":"Handi Mutton","price":75.49,"desc":"Tender mutton simmered to perfection."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-3.jpg" alt="menu" />
+            <h4>Egg Curry</h4>
+            <p>
+              A classic dish featuring boiled eggs in a spiced tomato and onion
+              gravy, perfect with rice or bread.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹30.99</h3>
+              <button class="btn" data-add-to-cart='{"id":3,"name":"Egg Curry","price":30.99,"desc":"Boiled eggs in spiced tomato and onion gravy."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-1.jpg" alt="menu" />
+            <h4>Chicken Biryani</h4>
+            <p>
+              Fragrant basmati rice cooked with tender chicken pieces, aromatic spices, and fresh herbs for an authentic experience.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹45.99</h3>
+              <button class="btn" data-add-to-cart='{"id":4,"name":"Chicken Biryani","price":45.99,"desc":"Fragrant basmati rice with tender chicken."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-2.jpg" alt="menu" />
+            <h4>Butter Chicken</h4>
+            <p>
+              Creamy tomato-based curry with tender chicken pieces, flavored with butter and aromatic spices.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹52.99</h3>
+              <button class="btn" data-add-to-cart='{"id":5,"name":"Butter Chicken","price":52.99,"desc":"Creamy tomato curry with butter and spices."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-3.jpg" alt="menu" />
+            <h4>Fish Curry</h4>
+            <p>
+              Fresh fish cooked in a tangy and spicy gravy with coconut milk and traditional spices.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹48.99</h3>
+              <button class="btn" data-add-to-cart='{"id":6,"name":"Fish Curry","price":48.99,"desc":"Fresh fish in tangy coconut gravy."}'>Add To Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Rice & Breads -->
+      <div class="menu__category">
+        <h3 class="category__title">Rice & Breads</h3>
+        <div class="menu__grid">
+          <div class="menu__card">
+            <img src="assets/menu-1.jpg" alt="menu" />
+            <h4>Vegetable Pulao</h4>
+            <p>
+              Aromatic basmati rice cooked with fresh vegetables and fragrant spices for a light and flavorful meal.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹25.99</h3>
+              <button class="btn" data-add-to-cart='{"id":7,"name":"Vegetable Pulao","price":25.99,"desc":"Aromatic rice with fresh vegetables."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-2.jpg" alt="menu" />
+            <h4>Garlic Naan</h4>
+            <p>
+              Soft and fluffy flatbread topped with fresh garlic and butter, baked in a traditional clay oven.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹8.99</h3>
+              <button class="btn" data-add-to-cart='{"id":8,"name":"Garlic Naan","price":8.99,"desc":"Soft flatbread with garlic and butter."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-3.jpg" alt="menu" />
+            <h4>Tandoori Roti</h4>
+            <p>
+              Whole wheat flatbread cooked in a tandoor oven, perfect companion for curries and gravies.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹6.99</h3>
+              <button class="btn" data-add-to-cart='{"id":9,"name":"Tandoori Roti","price":6.99,"desc":"Whole wheat tandoor flatbread."}'>Add To Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category: Beverages & Desserts -->
+      <div class="menu__category">
+        <h3 class="category__title">Beverages & Desserts</h3>
+        <div class="menu__grid">
+          <div class="menu__card">
+            <img src="assets/menu-1.jpg" alt="menu" />
+            <h4>Mango Lassi</h4>
+            <p>
+              Refreshing yogurt-based drink blended with sweet mangoes and a hint of cardamom.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹12.99</h3>
+              <button class="btn" data-add-to-cart='{"id":10,"name":"Mango Lassi","price":12.99,"desc":"Refreshing yogurt drink with mango."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-2.jpg" alt="menu" />
+            <h4>Masala Chai</h4>
+            <p>
+              Traditional Indian spiced tea brewed with aromatic spices, milk, and black tea leaves.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹7.99</h3>
+              <button class="btn" data-add-to-cart='{"id":11,"name":"Masala Chai","price":7.99,"desc":"Spiced Indian tea with milk."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-3.jpg" alt="menu" />
+            <h4>Gulab Jamun</h4>
+            <p>
+              Soft and spongy milk dumplings soaked in sweet cardamom-flavored syrup, a classic Indian dessert.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹15.99</h3>
+              <button class="btn" data-add-to-cart='{"id":12,"name":"Gulab Jamun","price":15.99,"desc":"Sweet milk dumplings in syrup."}'>Add To Cart</button>
+            </div>
+          </div>
+          <div class="menu__card">
+            <img src="assets/menu-1.jpg" alt="menu" />
+            <h4>Kulfi</h4>
+            <p>
+              Traditional Indian ice cream made with condensed milk, flavored with pistachios and saffron.
+            </p>
+            <div class="menu__card__footer">
+              <h3>₹14.99</h3>
+              <button class="btn" data-add-to-cart='{"id":13,"name":"Kulfi","price":14.99,"desc":"Traditional Indian ice cream."}'>Add To Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu__cta">
+        <p>Ready to order? Add your favorite items to cart and proceed to checkout!</p>
+        <button class="btn" onclick="window.location.href='index.html#order'">
+          Place Your Order
+          <span><i class="ri-arrow-right-line"></i></span>
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <a href="index.html" class="footer__logo">
+            <img src="assets/logo-dark.png" alt="logo" />
+          </a>
+          <p>
+            Experience fast delivery, easy pick-up, and a menu crafted to
+            satisfy every craving. Eat healthy, stay happy!
+          </p>
+        </div>
+        <div class="footer__col">
+          <h4>Product</h4>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="index.html#service">Service</a></li>
+            <li><a href="index.html#order">Order</a></li>
+            <li><a href="admin.html">Admin</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Social</h4>
+          <ul class="footer__links">
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Youtube</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Licenses</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2025 Quick Canteen. All rights reserved.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

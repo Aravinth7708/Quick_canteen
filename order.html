@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Place Your Order | Quick Canteen</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="index.html">
+            <img src="assets/logo-white.png" alt="logo" class="logo-white" />
+            <img src="assets/logo-dark.png" alt="logo" class="logo-dark" />
+          </a>
+        </div>
+        <div class="nav__menu__btn" id="menu-btn">
+          <i class="ri-menu-3-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#service">Service</a></li>
+        <li><a href="order.html" class="active">Order</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav__btns">
+        <button class="btn"><i class="ri-search-line"></i></button>
+        <button class="btn" id="cart-btn">
+          <i class="ri-shopping-bag-line"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+      <div class="cart-modal-content">
+        <div class="cart-modal-header">
+          <h3>Your Cart</h3>
+          <button id="cart-modal-close" class="modal-close-btn">
+            <i class="ri-close-line"></i>
+          </button>
+        </div>
+        <div id="cart-modal-body" class="cart-modal-body">
+          <!-- Cart items will be rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile floating cart button -->
+    <button class="mobile-cart-btn" id="mobile-cart-btn" onclick="toggleCartModal()">
+      <i class="ri-shopping-bag-line"></i>
+      <span class="cart-badge" id="mobile-cart-badge">0</span>
+    </button>
+
+    <!-- Order Page Header -->
+    <section class="section__container order-page-header">
+      <div class="order-hero">
+        <div class="order-hero-content">
+          <h1>Place <span>Your Order</span></h1>
+          <p>Select your favorite items, choose a pickup time, and skip the queue! Fast, easy, and convenient ordering for busy students.</p>
+          <div class="order-stats">
+            <div class="stat-card">
+              <i class="ri-time-line"></i>
+              <div>
+                <h3>5-15 mins</h3>
+                <p>Average prep time</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="ri-user-smile-line"></i>
+              <div>
+                <h3>No Queue</h3>
+                <p>Skip the line</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="ri-check-double-line"></i>
+              <div>
+                <h3>Easy Pickup</h3>
+                <p>Grab & go</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- React Order App -->
+    <section class="section__container" style="margin-top: 2rem;">
+      <div id="order-app"></div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section__container" style="margin-top: 3rem; margin-bottom: 3rem;">
+      <h2 class="section__header">How It <span>Works</span></h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <i class="ri-restaurant-line"></i>
+          <h3>Browse Menu</h3>
+          <p>Explore our delicious menu items and add your favorites to cart</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <i class="ri-time-line"></i>
+          <h3>Choose Time Slot</h3>
+          <p>Select your preferred pickup time based on queue status</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <i class="ri-shopping-cart-line"></i>
+          <h3>Place Order</h3>
+          <p>Confirm your order and receive an order ID for pickup</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <i class="ri-check-line"></i>
+          <h3>Pick Up</h3>
+          <p>Show your order ID at the counter and enjoy your meal!</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="section__container footer__container">
+        <div class="footer__col">
+          <div class="footer__logo">
+            <a href="index.html">
+              <img src="assets/logo-white.png" alt="logo" />
+            </a>
+          </div>
+          <p>
+            Quick Canteen - Making college dining faster, easier, and more convenient for students.
+          </p>
+          <ul class="footer__socials">
+            <li>
+              <a href="#"><i class="ri-facebook-fill"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-instagram-line"></i></a>
+            </li>
+            <li>
+              <a href="#"><i class="ri-twitter-x-line"></i></a>
+            </li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Quick Links</h4>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="admin.html">Admin</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <ul class="footer__links">
+            <li><a href="#">support@quickcanteen.com</a></li>
+            <li><a href="#">+1 234 567 8900</a></li>
+            <li><a href="#">College Campus, Building A</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        Copyright © 2025 Quick Canteen. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Global cart system -->
+    <script src="cart.js?v=3"></script>
+    
+    <!-- React order app -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="app.jsx?v=3"></script>
+    
+    <!-- Main navigation script -->
+    <script src="main.js?v=3"></script>
+  </body>
+</html>

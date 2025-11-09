@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Test - Quick Canteen</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: white;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 20px;
+    }
+    h1 { margin-bottom: 1rem; }
+    .test-section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin: 1rem 0;
+    }
+    .test-btn {
+      background: white;
+      color: #667eea;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0.5rem;
+      transition: transform 0.3s;
+    }
+    .test-btn:hover {
+      transform: scale(1.05);
+    }
+    .status {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      margin: 0.5rem 0;
+      font-weight: bold;
+    }
+    .status.success { background: #10b981; }
+    .status.error { background: #ef4444; }
+    .status.info { background: #3b82f6; }
+    ol { margin-left: 2rem; margin-top: 1rem; }
+    li { margin: 0.5rem 0; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 Place Order - Debug & Test</h1>
+    
+    <div class="test-section">
+      <h2>🚨 IMPORTANT: What You're Experiencing</h2>
+      <p style="font-size: 1.1rem; line-height: 1.8;">
+        When you click <strong>"Proceed to Order"</strong> from the cart modal, 
+        it scrolls to the order section, but you're only seeing the header 
+        <strong>"Place Your Order"</strong> without the actual order form showing up.
+      </p>
+    </div>
+
+    <div class="test-section">
+      <h2>✅ New Debug Features Added</h2>
+      <ul style="list-style: none; padding-left: 0;">
+        <li>✓ Blue debug box showing cart status at top of order section</li>
+        <li>✓ Console logs when React app initializes</li>
+        <li>✓ Cart sync logging to see if items are detected</li>
+        <li>✓ Checks if GlobalCart exists and is working</li>
+      </ul>
+    </div>
+
+    <div class="test-section">
+      <h2>📋 Step-by-Step Testing</h2>
+      <ol>
+        <li><strong>Open homepage with console:</strong>
+          <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+            <li>Click button below to open homepage</li>
+            <li><strong>Press F12</strong> immediately to open browser console</li>
+            <li>Look for: "🚀 Initializing React Order App..." in console</li>
+            <li>Should also see: "✅ React App mounted successfully"</li>
+          </ul>
+        </li>
+        <li><strong>Add items to cart:</strong>
+          <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+            <li>Click "Menu" in navigation</li>
+            <li>Add 2-3 items (click "Add to Cart" buttons)</li>
+            <li>Watch console for cart updates</li>
+            <li>Cart badge should update with item count</li>
+          </ul>
+        </li>
+        <li><strong>Open cart modal:</strong>
+          <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+            <li>Click cart icon (top right or floating button)</li>
+            <li>Verify items are listed</li>
+            <li>Click "Proceed to Order" button</li>
+          </ul>
+        </li>
+        <li><strong>Check order section:</strong>
+          <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+            <li>Should scroll to "Place Your Order" section</li>
+            <li><strong style="color: #10b981;">LOOK FOR BLUE DEBUG BOX</strong> - this is the key!</li>
+            <li>Debug box should show your cart items</li>
+            <li>Below should be the full order form with slots</li>
+          </ul>
+        </li>
+        <li><strong>What to report:</strong>
+          <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+            <li>Do you see the blue debug box?</li>
+            <li>What does it say about cart items?</li>
+            <li>Is the order form visible below it?</li>
+            <li>Any errors in console (red text)?</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="test-section">
+      <h2>🔍 What the Debug Box Will Show</h2>
+      <div style="background: #f0f9ff; padding: 1rem; border-radius: 0.5rem; border: 2px solid #3b82f6; margin-top: 1rem;">
+        <h4 style="margin: 0 0 0.5rem 0; color: #1e40af;">🐛 Debug Info</h4>
+        <p style="margin: 0.25rem 0; font-size: 0.9rem;"><strong>Cart Items:</strong> 3 (Biryani, Mutton, Egg Curry)</p>
+        <p style="margin: 0.25rem 0; font-size: 0.9rem;"><strong>GlobalCart exists:</strong> ✅ Yes</p>
+        <p style="margin: 0.25rem 0; font-size: 0.9rem;"><strong>Selected Slot:</strong> None</p>
+        <p style="margin: 0.25rem 0; font-size: 0.9rem;"><strong>Backend Available:</strong> ✅ Yes</p>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.95rem;">
+        ☝️ This is what you should see at the top of the order section
+      </p>
+    </div>
+
+    <div class="test-section">
+      <h2>🎯 Quick Test Action</h2>
+      <button class="test-btn" onclick="window.open('http://localhost:3000', '_blank'); alert('1. Press F12 for console\n2. Go to Menu\n3. Add items\n4. Click cart icon\n5. Click Proceed to Order\n6. Look for BLUE DEBUG BOX');">
+        🚀 Start Test (Opens Homepage)
+      </button>
+      <button class="test-btn" onclick="localStorage.clear(); alert('Storage cleared! Now refresh the test page.');">
+        🗑️ Clear All Data
+      </button>
+    </div>
+
+    <div class="test-section">
+      <h2>🐛 Possible Issues & Solutions</h2>
+      <table style="width: 100%; margin-top: 1rem; border-collapse: collapse;">
+        <tr style="background: rgba(255,255,255,0.1);">
+          <th style="padding: 0.5rem; text-align: left;">If you see...</th>
+          <th style="padding: 0.5rem; text-align: left;">It means...</th>
+          <th style="padding: 0.5rem; text-align: left;">Solution</th>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem;">Only "Place Your Order" header</td>
+          <td style="padding: 0.5rem;">React app not rendering</td>
+          <td style="padding: 0.5rem;">Hard refresh: Ctrl + Shift + R</td>
+        </tr>
+        <tr style="background: rgba(255,255,255,0.05);">
+          <td style="padding: 0.5rem;">Debug box shows 0 items</td>
+          <td style="padding: 0.5rem;">Cart not syncing with React</td>
+          <td style="padding: 0.5rem;">Check console for GlobalCart errors</td>
+        </tr>
+        <tr>
+          <td style="padding: 0.5rem;">No debug box at all</td>
+          <td style="padding: 0.5rem;">app.jsx not loading</td>
+          <td style="padding: 0.5rem;">Check console for script errors</td>
+        </tr>
+        <tr style="background: rgba(255,255,255,0.05);">
+          <td style="padding: 0.5rem;">Cart badge shows items but debug box doesn't</td>
+          <td style="padding: 0.5rem;">useEffect not triggering</td>
+          <td style="padding: 0.5rem;">Refresh page after adding items</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    console.log('🧪 Order Test Page Loaded');
+    console.log('Server should be running on: http://localhost:3000');
+    console.log('Test the order functionality by following the steps above');
+  </script>
+</body>
+</html>
